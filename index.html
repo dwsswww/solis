@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="utf-8" />
+  <title>Tickets de Salida - Autocompletar</title>
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <link rel="stylesheet" href="12.css">
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html2pdf.js/0.10.1/html2pdf.bundle.min.js"></script>
+</head>
+<body>
+  <div class="card">
+      <h1 class="title">Tickets de Salida</h1>
+
+      <!-- Cargar archivo Excel -->
+      <label class="lbl">Cargar lista de estudiantes (.xlsx):</label>
+      <input type="file" id="inputExcel" accept=".xlsx" />
+
+      <hr>
+
+      <!-- Buscar por DNI -->
+      <label class="lbl">Buscar por DNI:</label>
+      <input type="text" id="dni" placeholder="Escribe DNI">
+
+      <div class="row">
+
+        <!-- Buscar por nombre -->
+        <div class="col">
+            <label class="lbl">Estudiante:</label>
+            <input type="text" id="nombre" placeholder="Buscar estudiante...">
+            <div id="suggestions" class="suggestions" style="display:none"></div>
+        </div>
+
+        <!-- Edad -->
+        <div class="col small">
+            <label class="lbl">Edad:</label>
+            <input type="text" id="edad" readonly>
+        </div>
+
+        <!-- Aula -->
+        <div class="col small">
+            <label class="lbl">Aula:</label>
+            <input type="text" id="aula" readonly>
+        </div>
+
+      </div><!-- row -->
+
+      <div class="row">
+        <div class="col small">
+          <label class="lbl">Grado:</label>
+          <input type="text" id="grado" readonly>
+        </div>
+        <div class="col small">
+          <label class="lbl">Sección:</label>
+          <input type="text" id="seccion" readonly>
+        </div>
+        <div class="col small">
+          <label class="lbl">Sexo:</label>
+          <input type="text" id="sexo" readonly>
+        </div>
+        <div class="col small">
+          <label class="lbl">Fecha Nac.:</label>
+          <input type="text" id="fecha_nac" readonly>
+        </div>
+      </div>
+
+      <button id="agregar" class="btn btn-success">+ Agregar estudiante</button>
+
+      <table id="tabla" class="table">
+          <thead>
+              <tr>
+                  <th>DNI</th>
+                  <th>Nombre</th>
+                  <th>Aula</th>
+                  <th>Edad</th>
+                  <th>Acciones</th>
+              </tr>
+          </thead>
+          <tbody></tbody>
+      </table>
+
+      <label class="lbl">Descripción común (opcional):</label>
+      <textarea id="descripcion" placeholder="Colocar una descripción" rows="3"></textarea>
+
+      <button id="generarPdf" class="btn btn-success mt">📄 Generar Tickets PDF</button>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf-autotable/3.5.23/jspdf.plugin.autotable.min.js"></script>
+
+  </div><!-- card -->
+
+  <script src="13.js"></script>
+</body>
+</html>
+
+
+
